@@ -54,19 +54,19 @@ NEEDED_IMAGES := \
     vbmeta.img \
     logo.img
 
-UPGRADE_IMAGES := \
+SYSTEM_IMAGES := \
     odm.img \
     system.img \
     vendor.img
 
-$(INSTALLED_AML_INSTALL_PACKAGE_TARGET): $(addprefix $(PRODUCT_OUT)/,$(NEEDED_IMAGES)) $(ACP) $(AML_IMAGE_TOOL)
-	$(call aml-build-package,$(PRODUCT_INSTALL_OUT),image_install.cfg,$(VENDOR_PATH)/radio/misc.img)
+$(INSTALLED_AML_INSTALL_PACKAGE_TARGET): $(addprefix $(PRODUCT_OUT)/,$(NEEDED_IMAGES) $(SYSTEM_IMAGES)) $(ACP) $(AML_IMAGE_TOOL)
+	$(call aml-build-package,$(PRODUCT_INSTALL_OUT),image_install.cfg,$(VENDOR_PATH)/radio/misc.img $(addprefix $(PRODUCT_OUT)/,$(SYSTEM_IMAGES)))
 
 .PHONY: aml_install
 aml_install: $(INSTALLED_AML_INSTALL_PACKAGE_TARGET)
 
-$(INSTALLED_AML_UPGRADE_PACKAGE_TARGET): $(addprefix $(PRODUCT_OUT)/,$(NEEDED_IMAGES) $(UPGRADE_IMAGES)) $(ACP) $(AML_IMAGE_TOOL)
-	$(call aml-build-package,$(PRODUCT_UPGRADE_OUT),image_upgrade.cfg,$(addprefix $(PRODUCT_OUT)/,$(UPGRADE_IMAGES)))
+$(INSTALLED_AML_UPGRADE_PACKAGE_TARGET): $(addprefix $(PRODUCT_OUT)/,$(NEEDED_IMAGES) $(SYSTEM_IMAGES)) $(ACP) $(AML_IMAGE_TOOL)
+	$(call aml-build-package,$(PRODUCT_UPGRADE_OUT),image_upgrade.cfg,$(addprefix $(PRODUCT_OUT)/,$(SYSTEM_IMAGES)))
 
 .PHONY: aml_upgrade
 aml_upgrade: $(INSTALLED_AML_UPGRADE_PACKAGE_TARGET)
