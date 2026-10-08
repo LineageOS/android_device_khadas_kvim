@@ -4,8 +4,8 @@
     "target_path": "device/amlogic/gx-common"
   },
   {
-    "repository": "android_hardware_amlogic_kernel-modules_dhd-driver",
-    "target_path": "kernel/amlogic/kernel-modules/dhd-driver"
+    "repository": "android_kernel_khadas_kvim-build",
+    "target_path": "kernel/platform/kernel-5.15/vendor/khadas/kvim-build"
   },
   {
     "repository": "android_hardware_amlogic_u-boot",
