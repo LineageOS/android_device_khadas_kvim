@@ -45,6 +45,7 @@ amlogic-dvb-demux.ko
 amlogic-dvb-ci.ko
 dwc_otg.ko
 amlogic-rtc.ko
+rtc-hym8563.ko
 amlogic-pcie.ko
 user_fault.ko
 amlogic-socinfo.ko
